@@ -1,0 +1,59 @@
+﻿@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Seleccionar Horario - Studio 21";
+}
+
+<div class="container d-flex justify-content-center align-items-center min-vh-100">
+    <div class="card p-4 shadow-lg text-center" style="max-width: 450px; width: 100%; border-radius: 15px; background-color: #ffffff; border-top: 5px solid #7cd1b8;">
+        <h4 class="text-success fw-bold mb-3">Consultar Horarios</h4>
+        <p class="text-muted small">Selecciona el día y la hora para tu sesión de fotos.</p>
+
+        <div class="p-3 rounded mb-4" style="background-color: #7cd1b8;">
+            <form action="/Agenda/GuardarCita" method="POST">
+                <!-- Campo oculto para saber a qué cliente le pertenece esta cita -->
+                <input type="hidden" name="idCliente" value="@ViewBag.IdCliente" />
+
+                <div class="mb-3 text-start">
+                    <label class="form-label fw-bold text-white small">Fecha de la Cita:</label>
+                    <input type="date" name="fechaCita" class="form-control" min="2026-12-01" max="2026-12-31" required />
+                    <span class="text-white block small">(formato dd/mm/yyyy)</span>
+                </div>
+
+                <div class="mb-3 text-start">
+                    <label class="form-label fw-bold text-white small">Hora de Inicio:</label>
+                    <select name="horaInicio" class="form-select" required>
+                        <option value="">-- Selecciona una hora --</option>
+                        <option value="09:00 AM">09:00 AM</option>
+                        <option value="10:00 AM">10:00 AM</option>
+                        <option value="11:00 AM">11:00 AM</option>
+                        <option value="04:00 PM">04:00 PM</option>
+                        <option value="05:00 PM">05:00 PM</option>
+                    </select>
+                </div>
+
+                <div class="mb-3 text-start">
+                    <label class="form-label fw-bold text-white small">💰 Anticipo Obligatorio ($200 MXN):</label>
+                    <select name="metodoAnticipo" class="form-select" required>
+                        <option value="">-- Selecciona Método de Pago --</option>
+                        <option value="Transferencia CLABE">Transferencia Electrónica (SPEI)</option>
+                        <option value="Depósito OXXO / Banco">Depósito en OXXO o Ventanilla</option>
+                        <option value="Tarjeta de Crédito/Débito">Tarjeta de Crédito / Débito</option>
+                    </select>
+                    <div class="form-text text-white-50 small mt-1">Para asegurar tu lugar en la campaña navideña se requiere liquidar el anticipo. Los datos de cuenta se enviarán a tu correo.</div>
+                </div>
+
+
+                <div class="mb-2 text-start">
+                    <label class="form-label fw-bold text-white small">Tipo de Sesión:</label>
+                    <input type="text" class="form-control" value="Campaña Navideña 🎄" readonly />
+                </div>
+
+                <button type="submit" class="btn btn-dark w-100 fw-bold py-2 mt-3 shadow">
+                    🎉 Finalizar y Agendar Cita
+                </button>
+            </form>
+        </div>
+
+        <a href="/Agenda/Registrar" class="text-muted small text-decoration-none">← Regresar a mis datos</a>
+    </div>
+</div>

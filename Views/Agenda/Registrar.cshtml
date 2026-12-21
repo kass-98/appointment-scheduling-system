@@ -1,0 +1,43 @@
+﻿@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Agenda tu Cita - Studio 21";
+}
+
+<div class="container d-flex justify-content-center align-items-center min-vh-100">
+    <div class="card p-4 shadow-lg" style="max-width: 450px; width: 100%; border-radius: 15px; border-top: 5px solid #dc3545;">
+        <div class="text-center mb-4">
+            <h3 class="fw-bold text-danger">Studio 21</h3>
+            <h5 class="text-secondary fw-bold">Agenda tu Cita Navideña</h5>
+            <p class="text-muted small">Por favor, ingresa tus datos para verificar disponibilidad.</p>
+        </div>
+
+        <form action="/Agenda/GuardarCliente" method="POST">
+            <div class="mb-3">
+                <label class="form-label small fw-bold">Nombre Completo</label>
+                <input type="text" name="nombreCompleto" class="form-control" placeholder="Ej. Juan Pérez" required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label small fw-bold">Correo Electrónico</label>
+                <input type="email" name="correo" class="form-control" placeholder="nombre@correo.com" required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label small fw-bold">Celular (10 dígitos)</label>
+                <input type="tel" name="telefono" pattern="[0-9]{10}" maxlength="10" class="form-control" placeholder="6141234567" required />
+                <div class="form-text text-muted small">Solo números rígidos a 10 dígitos.</div>
+            </div>
+
+            <div class="mb-4 form-check">
+                <input type="checkbox" class="form-check-input" id="confirmar" required />
+                <label class="form-check-label small text-muted" for="confirmar">
+                    Confirmo que los datos ingresados en este formulario son correctos.
+                </label>
+            </div>
+
+            <button type="submit" class="btn btn-danger w-100 fw-bold py-2 shadow-sm" style="background-color: #dc3545;">
+                Siguiente: Seleccionar Horario ➔
+            </button>
+        </form>
+    </div>
+</div>

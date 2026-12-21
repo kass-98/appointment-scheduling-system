@@ -1,0 +1,49 @@
+﻿@model List<dynamic>
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Panel Administrativo - Studio 21";
+}
+
+<div class="container py-5">
+    <div class="card shadow-lg border-0" style="border-radius: 15px; border-top: 5px solid #dc3545;">
+        <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h3 class="fw-bold text-danger mb-0">Studio 21 - Reporte de Citas 🎄</h3>
+                    <p class="text-muted small mb-0">Agenda oficial de Campaña Navideña</p>
+                </div>
+                <a href="/Agenda/Login" class="btn btn-outline-danger btn-sm fw-bold">Cerrar Sesión</a>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID Cita</th>
+                            <th>Cliente</th>
+                            <th>Teléfono</th>
+                            <th>Fecha</th>
+                            <th>Horario</th>
+                            <th>Anticipo</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var cita in Model)
+                        {
+                            <tr>
+                                <td class="fw-bold">#@cita.IdCita</td>
+                                <td>@cita.NombreCompleto</td>
+                                <td>@cita.Telefono</td>
+                                <td>@cita.FechaCita</td>
+                                <td>@cita.HoraInicio - @cita.HoraFin</td>
+                                <td><span class="badge bg-info text-dark">@cita.MetodoAnticipo</span></td>
+                                <td><span class="badge bg-warning text-dark">@cita.EstadoCita</span></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

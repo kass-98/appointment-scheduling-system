@@ -1,0 +1,29 @@
+﻿@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Iniciar Sesión - Studio 21";
+}
+
+<div class="container d-flex justify-content-center align-items-center min-vh-100">
+    <div class="card p-4 shadow-lg text-center" style="max-width: 400px; width: 100%; border-radius: 15px; border-top: 5px solid #dc3545;">
+        <h2 class="text-danger fw-bold">Studio 21</h2>
+        <p class="text-muted">Módulo Administrativo / Fotógrafos</p>
+
+        <div class="bg-light my-3 p-3 rounded" style="border: 1px dashed #dc3545;">
+            <span class="text-danger">🎄 [Campaña Navideña de Citas]</span>
+        </div>
+
+        <form action="/Agenda/ValidarLogin" method="POST">
+            <div class="mb-3 text-start">
+                <label class="form-label fw-bold small">Usuario Administrativo</label>
+                <input type="text" name="usuario" class="form-control" placeholder="Ej. ArturoOlivas" required />
+            </div>
+            <div class="mb-3 text-start">
+                <label class="form-label fw-bold small">Contraseña</label>
+                <input type="password" name="contrasena" class="form-control" placeholder="***********" required />
+            </div>
+            <button type="submit" class="btn btn-danger w-100 fw-bold py-2 mb-2" style="background-color: #dc3545;">
+                🔒 Entrar al Sistema
+            </button>
+        </form>
+    </div>
+</div>
